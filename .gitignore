@@ -12,3 +12,5 @@ listed-building
 /w4
 /w5
 *.tmp
+/node_modules
+*.DS_Store
