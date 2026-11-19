@@ -12,12 +12,3 @@ listed-building
 /w4
 /w5
 *.tmp
-<<<<<<< HEAD
-sprint1/vectors
-sprint1/opmplc_gpkg_gb
-=======
-/node_modules
-*.DS_Store
-.Vite
-sprint1/
->>>>>>> sprint2
