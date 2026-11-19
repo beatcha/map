@@ -15,3 +15,6 @@ listed-building
 client/node_modules
 *.DS_Store
 .Vite
+/assessment
+/vite
+*.png
