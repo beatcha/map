@@ -15,4 +15,4 @@ listed-building
 /node_modules
 *.DS_Store
 .Vite
-sprint2/package-lock.json
+sprint1/
