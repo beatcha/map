@@ -14,3 +14,5 @@ listed-building
 *.tmp
 /node_modules
 *.DS_Store
+.Vite
+sprint2/package-lock.json
