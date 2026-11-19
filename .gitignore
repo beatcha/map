@@ -18,3 +18,4 @@ client/node_modules
 /assessment
 /vite
 *.png
+*.ai
