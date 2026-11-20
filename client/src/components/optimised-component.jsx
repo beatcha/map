@@ -7,8 +7,13 @@ import "leaflet/dist/leaflet.css";
 
 // Initialise all icon names + params
 // iconArray and FileName array should be matching e.g. artgallery in slot 1 for both
-const iconArray = ["art-gallery-v4", "library-v2"];
-const icon = "src/icons/svgs/" + iconArray[1] + ".svg";
+const iconArray = [
+  "art-gallery-v4",
+  "library-v2",
+  "tennis-court",
+  "play-space",
+];
+const icon = "src/icons/svgs/" + iconArray[0] + ".svg";
 
 const tempIcon = L.icon({
   iconUrl: icon,
@@ -23,8 +28,19 @@ const tempIcon = L.icon({
 const fileNames = [
   "art-galleries.geojson",
   "libraries.geojson",
-  "tennis-courts.geojson",
+  "universites.geojson",
 ];
+
+// Files that dont work with the triple [0] select
+//  "tennis-courts.geojson",
+//   "play-space.geojson",
+//   "community-gardens",
+//   "green-space.geojson",
+//   "public-toilets.geojson",
+
+// Metrolink seperate
+//  "metrolink-routes",
+// "metrolink-stops",
 
 // console.log(fileNames[0]);
 
@@ -39,6 +55,7 @@ export function DataLoader() {
       )
       .then(setGeoData)
       .catch((err) => setError(err.message || err));
+    console.log(fileNames[2]);
   }, []);
 
   if (!geoData) return;
