@@ -146,26 +146,6 @@ function communityGardens() {
     });
 }
 
-function tennisCourts() {
-  fetch("./tennis-courts.geojson")
-    .then((res) => {
-      if (!res.ok) throw new Error(`HTTP error! Status: ${res.status}`);
-      return res.json();
-    })
-    .then(function (data) {
-      let lat, lng;
-      for (let i = 0; i < data.features.length; i++) {
-        const easting = data.features[i].geometry.coordinates[0][0][0][0];
-        const northing = data.features[i].geometry.coordinates[0][0][0][1];
-
-        [lng, lat] = proj4(osgb36, wgs84, [easting, northing]);
-        marker = new L.marker([lat, lng], {
-          icon: tennisCourtIcon,
-        }).addTo(map);
-      }
-    });
-}
-
 function deathCare() {
   fetch("/data/deathcare.geojson")
     .then((res) => {
@@ -314,6 +294,26 @@ function galleries() {
 
         marker = new L.marker([lat, lng], {
           icon: artGalleryIcon,
+        }).addTo(map);
+      }
+    });
+}
+
+function tennisCourts() {
+  fetch("./tennis-courts.geojson")
+    .then((res) => {
+      if (!res.ok) throw new Error(`HTTP error! Status: ${res.status}`);
+      return res.json();
+    })
+    .then(function (data) {
+      let lat, lng;
+      for (let i = 0; i < data.features.length; i++) {
+        const easting = data.features[i].geometry.coordinates[0][0][0][0];
+        const northing = data.features[i].geometry.coordinates[0][0][0][1];
+
+        [lng, lat] = proj4(osgb36, wgs84, [easting, northing]);
+        marker = new L.marker([lat, lng], {
+          icon: tennisCourtIcon,
         }).addTo(map);
       }
     });
