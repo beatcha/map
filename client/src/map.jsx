@@ -1,5 +1,7 @@
 import { MapContainer, TileLayer, useMap, Marker, Popup } from "react-leaflet";
+import { LocationMarker } from "./components/geolocation.jsx";
 import { DataLoader } from "./components/optimised-component.jsx";
+import { Geocode } from "./components/geocoding.jsx";
 
 const apiKey = import.meta.env.VITE_EXAMPLE_API_KEY;
 
@@ -15,10 +17,9 @@ export function Map() {
         url="https://api.thunderforest.com/atlas/{z}/{x}/{y}{r}.png?apikey={apikey}"
       />
 
-      {/* <Galleries /> */}
       <DataLoader />
-      {/* <Libraries /> */}
-      {/* <Universites /> */}
+      <LocationMarker />
+      <Geocode />
     </MapContainer>
   );
 }

@@ -14,15 +14,15 @@ const wgs84 = "EPSG:4326";
 
 const DATASETS = [
   { file: "art-galleries.geojson", icon: "../../assets/art-gallery.svg" },
-  { file: "libraries.geojson", icon: "src/icons/svgs/library-v2.svg" },
-  { file: "tennis-courts.geojson", icon: "src/icons/svgs/tennis-court.svg" },
-  { file: "universities.geojson", icon: "src/icons/svgs/university.svg" },
-  { file: "play-space.geojson", icon: "src/icons/svgs/play-space.svg" },
+  { file: "libraries.geojson", icon: "../../assetslibrary-v2.svg" },
+  { file: "tennis-courts.geojson", icon: "../../assetstennis-court.svg" },
+  { file: "universities.geojson", icon: "../../assets/university.svg" },
+  { file: "play-space.geojson", icon: "../../assetsplay-space.svg" },
   {
     file: "community-gardens.geojson",
-    icon: "src/icons/svgs/community-garden.svg",
+    icon: "../../assetscommunity-garden.svg",
   },
-  { file: "public-toilets.geojson", icon: "src/icons/svgs/public-toilet.svg" },
+  { file: "public-toilets.geojson", icon: "../../assetspublic-toilet.svg" },
 ];
 
 export function DataLoader({ datasetIndex = 0 }) {
