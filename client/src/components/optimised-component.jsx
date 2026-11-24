@@ -2,7 +2,6 @@
 import React, { useEffect, useState } from "react";
 import { Marker, Popup } from "react-leaflet";
 import L from "leaflet";
-import libIcon from "/src/icons/svgs/library-v2.svg";
 import "leaflet/dist/leaflet.css";
 
 let lng, lat;
@@ -14,7 +13,7 @@ const osgb36 =
 const wgs84 = "EPSG:4326";
 
 const DATASETS = [
-  { file: "art-galleries.geojson", icon: "src/icons/svgs/art-gallery-v4.svg" },
+  { file: "art-galleries.geojson", icon: "../../assets/art-gallery.svg" },
   { file: "libraries.geojson", icon: "src/icons/svgs/library-v2.svg" },
   { file: "tennis-courts.geojson", icon: "src/icons/svgs/tennis-court.svg" },
   { file: "universities.geojson", icon: "src/icons/svgs/university.svg" },
@@ -26,7 +25,7 @@ const DATASETS = [
   { file: "public-toilets.geojson", icon: "src/icons/svgs/public-toilet.svg" },
 ];
 
-export function DataLoader({ datasetIndex = 5 }) {
+export function DataLoader({ datasetIndex = 0 }) {
   const [geoData, setGeoData] = useState(null);
   const [error, setError] = useState(null);
 

@@ -1,8 +1,5 @@
 import { MapContainer, TileLayer, useMap, Marker, Popup } from "react-leaflet";
 import { DataLoader } from "./components/optimised-component.jsx";
-import { Galleries } from "./components/galleries.jsx";
-import { Libraries } from "./components/libraries.jsx";
-// import { Universities } from "./components/libraries.jsx";
 
 const apiKey = import.meta.env.VITE_EXAMPLE_API_KEY;
 
