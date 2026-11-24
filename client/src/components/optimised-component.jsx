@@ -13,79 +13,38 @@ const osgb36 =
 
 const wgs84 = "EPSG:4326";
 
-// Initialise all icon names + params
-// iconArray and FileName array should be matching e.g. artgallery in slot 1 for both
-const iconArray = [
-  "art-gallery-v4",
-  "library-v2",
-  "tennis-court",
-  "universities",
-  "play-space",
-];
-const icon = "src/icons/svgs/" + iconArray[2] + ".svg";
-
-const tempIcon = L.icon({
-  iconUrl: icon,
-  iconRetinaUrl: icon,
-  iconSize: [20, 20],
-  popupAnchor: [0, -20],
-});
-
-// Find all similar data formats and optimise into one function
-// Loop through the different json file names with an array
-
-// create object with filename array and icon array
-// match them up for each different dataset
-
-const fileNames = [
-  "art-galleries.geojson", //Y
-  "libraries.geojson", //Y
-  "tennis-courts.geojson", //Y
-  "universities.geojson", //Y
-  "play-space.geojson", //Y
-  "community-gardens.geojson", // fix lag //Y
-  "public-toilets.geojson", //N
-  "metrolink-routes.geojson",
-  "metrolink-stops.geojson",
+const DATASETS = [
+  { file: "art-galleries.geojson", icon: "src/icons/svgs/art-gallery-v4.svg" },
+  { file: "libraries.geojson", icon: "src/icons/svgs/library-v2.svg" },
+  { file: "tennis-courts.geojson", icon: "src/icons/svgs/tennis-court.svg" },
+  { file: "universities.geojson", icon: "src/icons/svgs/university.svg" },
+  { file: "play-space.geojson", icon: "src/icons/svgs/play-space.svg" },
+  {
+    file: "community-gardens.geojson",
+    icon: "src/icons/svgs/community-garden.svg",
+  },
+  { file: "public-toilets.geojson", icon: "src/icons/svgs/public-toilet.svg" },
 ];
 
-// datasets that need reprojected from BNG to WSG84
-//  "tennis-courts.geojson",
-// "universities.geojson",
-//   "play-space.geojson",
-//   "community-gardens",
-
-// Files that don't need reprojected by default
-// "art-galleries.geojson",
-// "libraries.geojson",
-
-// public toilet doesnt use same array picking pattern
-//   "public-toilets.geojson",
-
-// Metrolink seperate
-//  "metrolink-routes",
-// "metrolink-stops",
-let array = [];
-export function DataLoader() {
+export function DataLoader({ datasetIndex = 5 }) {
   const [geoData, setGeoData] = useState(null);
   const [error, setError] = useState(null);
 
+  const activeDataset = DATASETS[datasetIndex];
+
+  const customIcon = L.icon({
+    iconUrl: activeDataset.icon,
+    iconRetinaUrl: activeDataset.icon,
+    iconSize: [15, 15],
+    popupAnchor: [0, -20],
+  });
+
   useEffect(() => {
-    fetch(`data/${[fileNames[7]]}`)
+    fetch(`data/${activeDataset.file}`)
       .then((res) =>
         res.ok ? res.json() : Promise.reject(`Status: ${res.status}`),
       )
 
-      // push each data item into an array and extract a name, metadata, iconUrl property
-      // .then((data) => {
-      //   //
-      //   array.push({
-      //     name: "",
-      //     coordType: "",
-      //     icon; "",
-
-      //   })
-      // })
       .then(setGeoData)
       .catch((err) => setError(err.message || err));
   }, []);
@@ -96,17 +55,8 @@ export function DataLoader() {
     <>
       {geoData.features?.map((feature, index) => {
         const point = feature.geometry?.coordinates?.[0]?.[0]?.[0];
-        // console.log(point);
-        if (!point) return null;
 
-        // if else statement to handle reprojection
-        // declare lng, lat = point (galleries + libraries using normal lat lng projection)
-        // then if > 56 (lng,lat highest value) it will be BNG easting + northing
-        // so reproject with proj4 function
-
-        // Each geojson file has a projection type in its header:
-        // Make an if else statement using reg ex for either CRS84 or EPSG::27700
-        // console.log(geoData.crs.properties.name);
+        // if (!point) return null;
 
         if (geoData.crs.properties.name == "urn:ogc:def:crs:OGC:1.3:CRS84") {
           // Handling galleries and libraries
@@ -118,19 +68,16 @@ export function DataLoader() {
           [lat, lng] = proj4(osgb36, wgs84, [easting, northing]);
         }
         if (geoData.crs.properties.name == "EPSG:4326") {
-          // Handling Public Toilets
-          lng = geoData.features[0].geometry.coordinates[0];
-          lat = geoData.features[0].geometry.coordinates[0];
-          console.log(lat, lng);
+          //Public toilets
+          [lat, lng] = feature.geometry.coordinates;
         }
-
-        // public toilets do not use same array picker pattern as rest
+        //Handle metrolink next
 
         return (
           <Marker
             key={feature.id || index}
             position={[lng, lat]}
-            icon={tempIcon}
+            icon={customIcon}
           ></Marker>
         );
       })}
