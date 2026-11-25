@@ -1,16 +1,19 @@
 // import dotenv from "dotenv";
-import { Polyline, FeatureGroup, Marker } from "react-leaflet";
+import { useState, useEffect } from "react";
+import { Polyline } from "react-leaflet";
 
 export function Routing() {
+  const [coordinates, setCoordinates] = useState([]);
+
   const API_KEY =
     "eyJvcmciOiI1YjNjZTM1OTc4NTExMTAwMDFjZjYyNDgiLCJpZCI6ImE0M2Y4MDNiM2Q4OTQzMzhiOGE2ZjUxYzZkNDFiYmZkIiwiaCI6Im11cm11cjY0In0";
 
-  const userStart = "-2.2493869421082686, 53.475532587996234 ";
+  const userStart = "-2.2493869421082686,53.475532587996234";
   const userEnd = "-2.2457322162078377,53.47490688395692";
 
   const url = `https://api.heigit.org/openrouteservice/v2/directions/foot-walking?api_key=${API_KEY}=&start=${userStart}&end=${userEnd}`;
 
-  const getDirections = async () => {
+  async function fetchDirections() {
     const response = await fetch(url, {
       method: "GET",
       headers: {
@@ -23,23 +26,38 @@ export function Routing() {
       throw new Error("Network response was not ok");
     }
 
-    const data = await response.json();
-    console.log(data.features[0].geometry.coordinates[0]);
-    return data.routes;
-  };
+    return await response.json();
+  }
 
-  getDirections(userStart, userEnd);
-}
+  async function process() {
+    try {
+      const directionsData = await fetchDirections();
 
-export function RouteLine() {
-  const pos = [
-    [36.460353, 126.440674],
-    [34.789594, 135.438084], //to jpn
-    [36.460353, 126.440674],
-    [55.410343, 37.902312], //to rus
-    [36.460353, 126.440674],
-    [40.085148, 116.552407], //to chi
-  ];
+      const rawCoords = directionsData.features[0].geometry.coordinates;
 
-  <FeatureGroup>{<Polyline positions={pos} color="red" />}</FeatureGroup>;
+      // Flip [lng, lat] to [lat, lng] for Leaflet
+      const leafletCoords = rawCoords.map((coord) => [coord[1], coord[0]]);
+
+      setCoordinates(leafletCoords);
+    } catch (error) {
+      console.log("Error fetching coordinates:", error);
+    }
+  }
+
+  useEffect(() => {
+    process();
+  }, []);
+
+  function display() {
+    if (coordinates.length === 0) return null;
+
+    return (
+      <Polyline
+        positions={coordinates}
+        pathOptions={{ color: "red", fillColor: "red", fillOpacity: 0.4 }}
+      />
+    );
+  }
+
+  return display();
 }
