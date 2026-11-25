@@ -18,7 +18,7 @@ export function Map() {
         url="https://api.thunderforest.com/atlas/{z}/{x}/{y}{r}.png?apikey={apikey}"
       />
 
-      <Routing />
+      {/* <Routing /> */}
       <DataLoader />
       {/* <LocationMarker /> */}
       <Geocode />

@@ -14,18 +14,18 @@ const wgs84 = "EPSG:4326";
 
 const DATASETS = [
   { file: "art-galleries.geojson", icon: "../../assets/art-gallery.svg" },
-  { file: "libraries.geojson", icon: "../../assetslibrary-v2.svg" },
-  { file: "tennis-courts.geojson", icon: "../../assetstennis-court.svg" },
+  { file: "libraries.geojson", icon: "../../assets/library.svg" },
+  { file: "tennis-courts.geojson", icon: "../../assets/tennis-court.svg" },
   { file: "universities.geojson", icon: "../../assets/university.svg" },
-  { file: "play-space.geojson", icon: "../../assetsplay-space.svg" },
+  { file: "play-space.geojson", icon: "../../assets/play-space.svg" },
   {
     file: "community-gardens.geojson",
-    icon: "../../assetscommunity-garden.svg",
+    icon: "../../assets/community-garden.svg",
   },
-  { file: "public-toilets.geojson", icon: "../../assetspublic-toilet.svg" },
+  { file: "public-toilets.geojson", icon: "../../assets/public-toilet.svg" },
 ];
 
-export function DataLoader({ datasetIndex = 0 }) {
+export function DataLoader({ datasetIndex = 6 }) {
   const [geoData, setGeoData] = useState(null);
   const [error, setError] = useState(null);
 
