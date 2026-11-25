@@ -12,8 +12,8 @@ export function Geocode() {
   );
 
   request.onreadystatechange = function () {
-    console.log("Headers:", this.getAllResponseHeaders());
-    console.log("Body:", this.responseText);
+    // console.log("Headers:", this.getAllResponseHeaders());
+    // console.log("Body:", this.responseText);
   };
 
   request.send();
