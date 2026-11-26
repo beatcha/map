@@ -1,36 +1,42 @@
-// Source - https://stackoverflow.com/a/66503808
-// Posted by kboul
-// Retrieved 2026-11-24, License - CC BY-SA 4.0
-
 import React, { useEffect, useState } from "react";
-
+import MyLocationIcon from "@mui/icons-material/MyLocation";
 import L from "leaflet";
-import { MapContainer, TileLayer, useMap, Marker, Popup } from "react-leaflet";
+import { useMap, Marker } from "react-leaflet";
+import "../../src/style.css";
 
-export function LocationMarker() {
+const markerIcon = L.icon({
+  iconUrl: "../../assets/marker.svg",
+  iconSize: [20, 20],
+  popupAnchor: [0, -20],
+});
+
+export function LocationControl() {
   const [position, setPosition] = useState(null);
-  const [bbox, setBbox] = useState([]);
-
   const map = useMap();
 
-  const markerIcon = L.icon({
-    iconUrl: "../../assets/marker.svg",
-    iconSize: [20, 20],
-    popupAnchor: [0, -20],
-  });
-
   useEffect(() => {
-    map.locate().on("locationfound", function (e) {
+    const handleLocationFound = (e) => {
       setPosition(e.latlng);
       map.flyTo(e.latlng, map.getZoom());
-      const radius = e.accuracy;
-      const circle = L.circle(e.latlng, radius);
-      circle.addTo(map);
-      setBbox(e.bounds.toBBoxString().split(","));
-    });
+    };
+
+    map.on("locationfound", handleLocationFound);
+    return () => {
+      map.off("locationfound", handleLocationFound);
+    };
   }, [map]);
 
-  return position === null ? null : (
-    <Marker position={position} icon={markerIcon}></Marker>
+  const handleLocateClick = () => {
+    map.locate();
+  };
+
+  return (
+    <>
+      <button type="button" onClick={handleLocateClick}>
+        <MyLocationIcon className="leaflet-top leaflet-left" />
+      </button>
+
+      {position !== null && <Marker position={position} icon={markerIcon} />}
+    </>
   );
 }

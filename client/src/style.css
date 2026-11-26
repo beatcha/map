@@ -1,14 +1,24 @@
-#map {
-  height: 100vh;
-}
-
 body {
   padding: 0;
   margin: 0;
 }
 
 .leaflet-container {
-  width: 100%;
   height: 100vh;
   z-index: 0;
+}
+
+#leafletControls {
+  background-color: white;
+  display: inline-flex;
+  top: 100px;
+  right: 14px;
+  scale: 1.25;
+}
+
+.leaflet-top.button,
+.leaflet-right.button {
+  background-color: red;
+  display: inline;
+  all: unset;
 }

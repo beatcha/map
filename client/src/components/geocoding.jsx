@@ -1,3 +1,5 @@
+import MyLocationIcon from "@mui/icons-material/MyLocation";
+
 export function Geocode() {
   var request = new XMLHttpRequest();
 
@@ -10,11 +12,6 @@ export function Geocode() {
     "Accept",
     "application/json, application/geo+json, application/gpx+xml, img/png; charset=utf-8",
   );
-
-  request.onreadystatechange = function () {
-    // console.log("Headers:", this.getAllResponseHeaders());
-    // console.log("Body:", this.responseText);
-  };
 
   request.send();
 }

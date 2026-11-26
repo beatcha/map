@@ -1,8 +1,16 @@
-import { MapContainer, TileLayer, useMap, Marker, Popup } from "react-leaflet";
-import { LocationMarker } from "./components/geolocation.jsx";
-import { DataLoader } from "./components/optimised-component.jsx";
+import {
+  MapContainer,
+  TileLayer,
+  useMap,
+  Marker,
+  Popup,
+  ZoomControl,
+} from "react-leaflet";
+import { LocationControl } from "./components/geolocation.jsx";
+import { DataLoader } from "./components/data-loader.jsx";
 import { Geocode } from "./components/geocoding.jsx";
 import { Routing } from "./components/routing.jsx";
+import MyLocationIcon from "@mui/icons-material/MyLocation";
 
 const apiKey = import.meta.env.VITE_EXAMPLE_API_KEY;
 
@@ -10,18 +18,28 @@ export function Map() {
   const mcr = [53.483959, -2.244644];
 
   return (
-    <MapContainer center={mcr} zoom={11} scrollWheelZoom={true}>
+    <MapContainer
+      center={mcr}
+      zoom={11}
+      scrollWheelZoom={true}
+      zoomControl={false}
+    >
       <TileLayer
         maxNativeZoom={19}
         maxZoom={19}
+        minZoom={9}
         apikey={apiKey}
         url="https://api.thunderforest.com/atlas/{z}/{x}/{y}{r}.png?apikey={apikey}"
       />
 
-      {/* <Routing /> */}
+      {/* // leaflet ui stuff */}
+      <ZoomControl position="topright" />
+      <LocationControl />
+
       <DataLoader />
-      {/* <LocationMarker /> */}
+
       <Geocode />
+      {/* <Routing /> */}
     </MapContainer>
   );
 }

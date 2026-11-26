@@ -3,8 +3,7 @@ import React, { useEffect, useState } from "react";
 import { Marker, Popup } from "react-leaflet";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
-
-let lng, lat;
+import { useNavigate } from "react-router-dom";
 
 // Init reprojection
 const osgb36 =
@@ -12,23 +11,47 @@ const osgb36 =
 
 const wgs84 = "EPSG:4326";
 
-const DATASETS = [
-  { file: "art-galleries.geojson", icon: "../../assets/art-gallery.svg" },
-  { file: "libraries.geojson", icon: "../../assets/library.svg" },
-  { file: "tennis-courts.geojson", icon: "../../assets/tennis-court.svg" },
-  { file: "universities.geojson", icon: "../../assets/university.svg" },
-  { file: "play-space.geojson", icon: "../../assets/play-space.svg" },
-  { file: "public-toilets.geojson", icon: "../../assets/public-toilet.svg" },
+export const DATASETS = [
   {
+    slug: "art-galleries",
+    file: "art-galleries.geojson",
+    icon: "../../assets/art-gallery.svg",
+  },
+  {
+    slug: "libraries",
+    file: "libraries.geojson",
+    icon: "../../assets/library.svg",
+  },
+  {
+    slug: "tennis-courts",
+    file: "tennis-courts.geojson",
+    icon: "../../assets/tennis-court.svg",
+  },
+  {
+    slug: "universities",
+    file: "universities.geojson",
+    icon: "../../assets/university.svg",
+  },
+  {
+    slug: "play-space",
+    file: "play-space.geojson",
+    icon: "../../assets/play-space.svg",
+  },
+  {
+    slug: "public-toilets",
+    file: "public-toilets.geojson",
+    icon: "../../assets/public-toilet.svg",
+  },
+  {
+    slug: "community-gardens",
     file: "community-gardens.geojson",
     icon: "../../assets/community-garden.svg",
   },
 ];
 
-export function DataLoader({ datasetIndex = 0 }) {
+export function DataLoader({ datasetIndex = 3 }) {
   const [geoData, setGeoData] = useState(null);
-  const [error, setError] = useState(null);
-
+  const navigate = useNavigate();
   const activeDataset = DATASETS[datasetIndex];
 
   const customIcon = L.icon({
@@ -39,25 +62,19 @@ export function DataLoader({ datasetIndex = 0 }) {
   });
 
   useEffect(() => {
-    fetch(`data/${activeDataset.file}`)
-      .then((res) =>
-        res.ok ? res.json() : Promise.reject(`Status: ${res.status}`),
-      )
-
+    fetch(`/data/${activeDataset.file}`)
+      .then((res) => (res.ok ? res.json() : Promise.reject(res.status)))
       .then(setGeoData)
-      .catch((err) => setError(err.message || err));
-  }, []);
+      .catch(console.error);
+  }, [activeDataset.file]);
 
   if (!geoData) return;
 
   return (
     <>
       {geoData.features?.map((feature, index) => {
+        let lng, lat;
         const point = feature.geometry?.coordinates?.[0]?.[0]?.[0];
-
-        const name = feature.properties.DISTNAME;
-
-        // if (!point) return null;
 
         if (geoData.crs.properties.name == "urn:ogc:def:crs:OGC:1.3:CRS84") {
           // Handling galleries and libraries
@@ -74,15 +91,19 @@ export function DataLoader({ datasetIndex = 0 }) {
         }
         //Handle metrolink next
 
+        const itemId = `${activeDataset.slug}-${index}`;
+        const name = feature.properties.DISTNAME || "Unnamed Location";
+
         return (
           <Marker
             key={feature.id || index}
             position={[lng, lat]}
             icon={customIcon}
             id={null}
-          >
-            <Popup>{name}</Popup>
-          </Marker>
+            eventHandlers={{
+              click: () => navigate(`/location/${itemId}`),
+            }}
+          ></Marker>
         );
       })}
     </>
