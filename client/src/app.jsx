@@ -23,7 +23,7 @@ root.render(
       />
 
       {/* Dynamic page for each feature */}
-      <Route path="/location/:id" element={<LocationDetail />} />
+      <Route path="/location/:slug/:id" element={<LocationDetail />} />
     </Routes>
   </BrowserRouter>,
 );

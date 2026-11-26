@@ -4,6 +4,9 @@ import L from "leaflet";
 import { useMap, Marker } from "react-leaflet";
 import "../../src/style.css";
 
+// const [position, setPosition] = useState(null);
+const position = null;
+
 const markerIcon = L.icon({
   iconUrl: "../../assets/marker.svg",
   iconSize: [20, 20],
@@ -11,7 +14,6 @@ const markerIcon = L.icon({
 });
 
 export function LocationControl() {
-  const [position, setPosition] = useState(null);
   const map = useMap();
 
   useEffect(() => {
@@ -39,4 +41,10 @@ export function LocationControl() {
       {position !== null && <Marker position={position} icon={markerIcon} />}
     </>
   );
+}
+
+// get users current cords to send to route finding
+
+export function userLocation() {
+  const pos = position;
 }

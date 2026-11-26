@@ -39,7 +39,7 @@ export function Map() {
       <DataLoader />
 
       <Geocode />
-      {/* <Routing /> */}
+      <Routing />
     </MapContainer>
   );
 }
