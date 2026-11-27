@@ -1,7 +1,8 @@
 import { createRoot } from "react-dom/client";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { Map } from "./map.jsx";
-import { BottomNav } from "./components/UI/bottom-nav.jsx";
+import { BottomNav } from "./components/UI/BottomNav/bottom-nav.jsx";
+import { SearchBar } from "./components/UI/Search/search-bar.jsx";
 import { LocationDetail } from "./components/feature-page.jsx";
 
 import "leaflet/dist/leaflet.css";
@@ -17,6 +18,7 @@ root.render(
         element={
           <>
             <Map />
+            <SearchBar />
             <BottomNav />
           </>
         }

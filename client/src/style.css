@@ -16,9 +16,6 @@ body {
   scale: 1.25;
 }
 
-.leaflet-top.button,
-.leaflet-right.button {
+.location-button {
   background-color: red;
-  display: inline;
-  all: unset;
 }

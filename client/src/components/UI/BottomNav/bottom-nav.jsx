@@ -1,3 +1,5 @@
+// component taken from MUI https://mui.com/material-ui/react-app-bar/
+
 import * as React from "react";
 import Box from "@mui/material/Box";
 import CssBaseline from "@mui/material/CssBaseline";
@@ -10,7 +12,7 @@ import AccountCircleIcon from "@mui/icons-material/AccountCircle";
 
 import Paper from "@mui/material/Paper";
 
-import "../../../src/style.css";
+import "./bottom-nav.css";
 
 // function refreshMessages() {
 //   const getRandomInt = (max) => Math.floor(Math.random() * Math.floor(max));

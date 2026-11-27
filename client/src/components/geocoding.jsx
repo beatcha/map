@@ -1,5 +1,3 @@
-import MyLocationIcon from "@mui/icons-material/MyLocation";
-
 export function Geocode() {
   var request = new XMLHttpRequest();
 

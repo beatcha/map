@@ -35,9 +35,7 @@ export function Map() {
       {/* // leaflet ui stuff */}
       <ZoomControl position="topright" />
       <LocationControl />
-
       <DataLoader />
-
       <Geocode />
       <Routing />
     </MapContainer>
