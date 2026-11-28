@@ -2,12 +2,10 @@ import { useEffect, useState } from "react";
 import { Marker } from "react-leaflet";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
-import { useNavigate } from "react-router-dom";
 import { DATASETS, getFeatureCoords } from "./geo-util.jsx";
 
 export function DataLoader() {
   const [geoData, setGeoData] = useState(null);
-  const navigate = useNavigate();
 
   const datasetIndex = 2;
   const activeDataset = DATASETS[datasetIndex];
@@ -32,7 +30,7 @@ export function DataLoader() {
     <>
       {geoData.features?.map((feature, index) => {
         const coords = getFeatureCoords(feature, geoData.crs?.properties?.name);
-        const featureID = feature.properties.ID;
+        const featureID = feature.properties.ID ?? feature.properties.id;
 
         if (!coords[0] || !coords[1]) return null;
 
@@ -42,8 +40,17 @@ export function DataLoader() {
             position={coords}
             icon={customIcon}
             eventHandlers={{
-              click: () =>
-                navigate(`/location/${activeDataset.slug}/${featureID}`),
+              click: () => {
+                window.dispatchEvent(
+                  new CustomEvent("route-to-feature", {
+                    detail: {
+                      destination: coords,
+                      dataset: activeDataset.slug,
+                      featureId: featureID,
+                    },
+                  }),
+                );
+              },
             }}
           />
         );
