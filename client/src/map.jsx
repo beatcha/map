@@ -1,15 +1,9 @@
-import {
-  MapContainer,
-  TileLayer,
-  useMap,
-  Marker,
-  Popup,
-  ZoomControl,
-} from "react-leaflet";
+import { MapContainer, TileLayer, ZoomControl } from "react-leaflet";
 import { LocationControl } from "./components/geolocation.jsx";
 import { DataLoader } from "./components/data-loader.jsx";
 import { Geocode } from "./components/geocoding.jsx";
 import { Routing } from "./components/routing.jsx";
+import { FeatureCard } from "./components/UI/FeatureCard/feature-card.jsx";
 import MyLocationIcon from "@mui/icons-material/MyLocation";
 
 const apiKey = import.meta.env.VITE_EXAMPLE_API_KEY;
@@ -38,6 +32,7 @@ export function Map() {
       <DataLoader />
       <Geocode />
       <Routing />
+      <FeatureCard />
     </MapContainer>
   );
 }

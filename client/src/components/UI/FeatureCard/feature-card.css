@@ -1,0 +1,89 @@
+.feature-card {
+  position: absolute;
+  z-index: 1000;
+  right: 1rem;
+  bottom: calc(5rem + env(safe-area-inset-bottom));
+  left: 1rem;
+  box-sizing: border-box;
+  max-width: 28rem;
+  margin: 0 auto;
+  padding: 1.25rem;
+  border-radius: 1rem;
+  background: #fff;
+  color: #202124;
+  box-shadow: 0 4px 20px rgb(0 0 0 / 22%);
+  pointer-events: auto;
+}
+
+.feature-card-dataset {
+  margin: 0 2rem 0.25rem 0;
+  color: #5f6368;
+  font-size: 0.75rem;
+  text-transform: capitalize;
+}
+
+.feature-card h2 {
+  margin: 0 2rem 0.5rem 0;
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.feature-card-type {
+  margin: 0 0 1rem;
+  color: #5f6368;
+}
+
+.feature-card-close {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  display: grid;
+  width: 2rem;
+  height: 2rem;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.feature-card-close:hover {
+  background: #f1f3f4;
+}
+
+.feature-card-directions {
+  display: flex;
+  width: 100%;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background: #176b45;
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.feature-card-directions:hover {
+  background: #105638;
+}
+
+.feature-card-status {
+  margin: 0.75rem 0 0;
+  color: #5f6368;
+  font-size: 0.875rem;
+}
+
+@media (min-width: 600px) {
+  .feature-card {
+    right: 1.5rem;
+    bottom: calc(5.5rem + env(safe-area-inset-bottom));
+    left: auto;
+    width: min(28rem, calc(100% - 3rem));
+    margin: 0;
+  }
+}

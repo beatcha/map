@@ -7,7 +7,7 @@ import { DATASETS, getFeatureCoords } from "./geo-util.jsx";
 export function DataLoader() {
   const [geoData, setGeoData] = useState(null);
 
-  const datasetIndex = 3;
+  const datasetIndex = 4;
   const activeDataset = DATASETS[datasetIndex];
 
   const customIcon = L.icon({
@@ -42,9 +42,10 @@ export function DataLoader() {
             eventHandlers={{
               click: () => {
                 window.dispatchEvent(
-                  new CustomEvent("route-to-feature", {
+                  new CustomEvent("feature-selected", {
                     detail: {
-                      destination: coords,
+                      feature,
+                      coordinates: coords,
                       dataset: activeDataset.slug,
                       featureId: featureID,
                     },
