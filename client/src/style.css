@@ -1,21 +1,48 @@
-body {
-  padding: 0;
-  margin: 0;
-}
-
 .leaflet-container {
   height: 100vh;
   z-index: 0;
 }
 
-#leafletControls {
-  background-color: white;
-  display: inline-flex;
-  top: 100px;
-  right: 14px;
-  scale: 1.25;
+.leaflet-container {
+  --map-control-top: clamp(4.5rem, 10vh, 6.5rem);
+  --map-control-size: 35px;
+  --map-control-gap: 10px;
 }
 
-.location-button {
-  background-color: red;
+/* Location button div */
+.location-button-wrapper {
+  width: fit-content;
+  height: fit-content;
+  position: absolute;
+  top: var(--map-control-top);
+  left: 16px;
+  z-index: 1000;
+}
+
+#location-button {
+  all: unset;
+  box-sizing: border-box;
+  display: flex;
+  width: var(--map-control-size);
+  height: var(--map-control-size);
+  align-items: center;
+  justify-content: center;
+  border: 2px solid rgba(0, 0, 0, 0.2);
+  border-radius: 4px;
+  background: #fff;
+  color: #333;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+#location-button:hover {
+  background: #f4f4f4;
+}
+
+.leaflet-control-zoom {
+  margin-top: calc(
+    var(--map-control-top) + var(--map-control-size) + var(--map-control-gap)
+  ) !important;
+  margin-left: 16px !important;
+  pointer-events: auto;
 }

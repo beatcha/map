@@ -33,7 +33,7 @@ export function Map() {
       />
 
       {/* // leaflet ui stuff */}
-      <ZoomControl position="topright" />
+      <ZoomControl />
       <LocationControl />
       <DataLoader />
       <Geocode />

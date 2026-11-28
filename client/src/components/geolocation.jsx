@@ -32,9 +32,9 @@ export function LocationControl() {
 
   return (
     <>
-      <div className="location-button">
-        <button type="button" onClick={handleLocateClick}>
-          <MyLocationIcon className="leaflet-top leaflet-left" />
+      <div className="location-button-wrapper">
+        <button id="location-button" type="button" onClick={handleLocateClick}>
+          <MyLocationIcon />
         </button>
 
         {position !== null && <Marker position={position} icon={markerIcon} />}

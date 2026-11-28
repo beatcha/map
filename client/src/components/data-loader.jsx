@@ -5,9 +5,11 @@ import "leaflet/dist/leaflet.css";
 import { useNavigate } from "react-router-dom";
 import { DATASETS, getFeatureCoords } from "./geo-util.jsx";
 
-export function DataLoader({ datasetIndex = 0 }) {
+export function DataLoader() {
   const [geoData, setGeoData] = useState(null);
   const navigate = useNavigate();
+
+  const datasetIndex = 2;
   const activeDataset = DATASETS[datasetIndex];
 
   const customIcon = L.icon({

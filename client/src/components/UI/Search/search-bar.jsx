@@ -7,7 +7,13 @@ import "./search-bar.css";
 
 export function SearchBar() {
   return (
-    <AppBar>
+    <AppBar
+      sx={{
+        backgroundColor: "transparent",
+        border: "none",
+        boxShadow: "none",
+      }}
+    >
       <Toolbar>
         <div className="search">
           <div className="search-icon-wrapper">
