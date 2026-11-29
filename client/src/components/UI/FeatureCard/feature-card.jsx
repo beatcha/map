@@ -57,7 +57,7 @@ export function FeatureCard() {
       >
         <CloseIcon fontSize="small" />
       </button>
-      <p className="feature-card-dataset">{dataset.replaceAll("-", " ")}</p>
+
       <h2 id="feature-card-title">{title}</h2>
       {feature.properties?.function &&
         feature.properties.function !== title && (

@@ -7,7 +7,7 @@ import { DATASETS, getFeatureCoords } from "./geo-util.jsx";
 export function DataLoader() {
   const [geoData, setGeoData] = useState(null);
 
-  const datasetIndex = 4;
+  const datasetIndex = 0;
   const activeDataset = DATASETS[datasetIndex];
 
   const customIcon = L.icon({

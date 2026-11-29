@@ -22,12 +22,6 @@
   text-transform: capitalize;
 }
 
-.feature-card h2 {
-  margin: 0 2rem 0.5rem 0;
-  font-size: 1.2rem;
-  font-weight: 600;
-}
-
 .feature-card-type {
   margin: 0 0 1rem;
   color: #5f6368;
@@ -54,7 +48,7 @@
 
 .feature-card-directions {
   display: flex;
-  width: 100%;
+  width: 50%;
   min-height: 2.75rem;
   align-items: center;
   justify-content: center;

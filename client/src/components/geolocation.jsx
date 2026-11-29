@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import MyLocationIcon from "@mui/icons-material/MyLocation";
 import L from "leaflet";
 import { useMap, Marker } from "react-leaflet";
-import "../../src/style.css";
+import "../../src/main.css";
 
 const markerIcon = L.icon({
   iconUrl: "../../assets/marker.svg",
