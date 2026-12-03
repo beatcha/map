@@ -41,6 +41,30 @@ if (
 app.use(cors());
 app.use(express.json());
 
+app.get("/api/openactive/better/facility-uses", async (req, res) => {
+  const upstreamUrl = new URL(
+    `/api/openactive/better/facility-uses${req.url.includes("?") ? req.url.slice(req.url.indexOf("?")) : ""}`,
+    "https://better-admin.org.uk",
+  );
+
+  try {
+    const response = await fetch(upstreamUrl);
+    if (!response.ok) {
+      return res.status(response.status).json({ error: "Better API request failed" });
+    }
+
+    const feed = await response.json();
+    if (feed.next) {
+      const nextUrl = new URL(feed.next);
+      feed.next = `${nextUrl.pathname}${nextUrl.search}`;
+    }
+    res.set("Cache-Control", "public, max-age=300").json(feed);
+  } catch (error) {
+    console.error("Better API proxy failed:", error);
+    res.status(502).json({ error: "Could not load Better facilities" });
+  }
+});
+
 function hashPassword(password, salt = crypto.randomBytes(16).toString("hex")) {
   const hash = crypto.scryptSync(password, salt, 64).toString("hex");
   return `${salt}:${hash}`;

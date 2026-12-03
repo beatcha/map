@@ -39,9 +39,10 @@ export const DATASETS = [
     icon: "/assets/community-garden.svg",
   },
   {
-    slug: "green-space",
-    file: "manchester-green-space.geojson",
-    icon: "/assets/green-space.svg",
+    slug: "better-facilities",
+    label: "Better facilities",
+    api: "/api/openactive/better/facility-uses",
+    icon: "/assets/better.svg",
   },
 ];
 
@@ -94,7 +95,7 @@ export function getFeatureCoords(feature, crsName) {
   } else if (crsName === "urn:ogc:def:crs:EPSG::27700") {
     if (typeof proj4 !== "function") return [NaN, NaN];
     [lng, lat] = proj4(osgb36, wgs84, point);
-  } else if (crsName === "EPSG:4326") {
+  } else if (crsName === "EPSG:4326" || !crsName) {
     [lng, lat] = point;
   } else {
     return [NaN, NaN];

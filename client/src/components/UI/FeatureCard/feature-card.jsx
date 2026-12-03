@@ -19,6 +19,7 @@ const FEATURE_TYPE_LABELS = {
   "art-galleries": "Art gallery",
   libraries: "Library",
   universities: "University",
+  "better-facilities": "Better facility",
 };
 
 function getFeatureType(dataset) {
@@ -72,6 +73,15 @@ export function FeatureCard() {
         <p className="feature-card-type">
           <strong>Feature type:</strong> {featureType}
         </p>
+      )}
+      {feature.properties?.activity && (
+        <p className="feature-card-type">
+          <strong>Activity:</strong> {feature.properties.activity}
+        </p>
+      )}
+      {feature.properties?.description && <p>{feature.properties.description}</p>}
+      {feature.properties?.url && (
+        <p><a href={feature.properties.url} target="_blank" rel="noreferrer">View on Better</a></p>
       )}
       {feature.properties?.function &&
         feature.properties.function !== title && !featureType && (

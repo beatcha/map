@@ -45,7 +45,7 @@ function FeatureFilter({ selectedDatasets, onChange }) {
                 onChange={() => onChange(dataset.slug)}
               />
               <img src={dataset.icon} alt="" />
-              <span>{labelFor(dataset.slug)}</span>
+              <span>{dataset.label ?? labelFor(dataset.slug)}</span>
             </label>
           ))}
         </fieldset>
