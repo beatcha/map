@@ -1,5 +1,5 @@
 import { DATASETS } from "../../geo-util.jsx";
-import SearchIcon from "@mui/icons-material/Search";
+import SortIcon from "@mui/icons-material/Sort";
 import { useState } from "react";
 import "./filter.css";
 
@@ -24,7 +24,7 @@ function FeatureFilter({ selectedDatasets, onChange }) {
         aria-controls="feature-filter-options"
         onClick={() => setIsOpen((open) => !open)}
       >
-        <SearchIcon />
+        <SortIcon />
         <span>Filter by feature type</span>
         {selectedDatasets.length > 0 && (
           <span className="feature-filter-count">
