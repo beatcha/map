@@ -6,7 +6,7 @@ import { Routing } from "./components/routing.jsx";
 import { FeatureCard } from "./components/UI/FeatureCard/feature-card.jsx";
 import MyLocationIcon from "@mui/icons-material/MyLocation";
 
-const apiKey = import.meta.env.VITE_EXAMPLE_API_KEY;
+const apiKey = import.meta.env.VITE_THUNDERFOREST_API_KEY;
 
 export function Map() {
   const mcr = [53.483959, -2.244644];
