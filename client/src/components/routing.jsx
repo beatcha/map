@@ -1,8 +1,7 @@
 import { useEffect, useState } from "react";
 import { Polyline, useMap } from "react-leaflet";
 
-const API_KEY =
-  "eyJvcmciOiI1YjNjZTM1OTc4NTExMTAwMDFjZjYyNDgiLCJpZCI6ImE0M2Y4MDNiM2Q4OTQzMzhiOGE2ZjUxYzZkNDFiYmZkIiwiaCI6Im11cm11cjY0In0";
+const API_KEY = import.meta.env.VITE_ORS_API_KEY;
 
 export function Routing() {
   const [destination, setDestination] = useState(null);
