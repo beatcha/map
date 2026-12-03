@@ -12,9 +12,8 @@ import Paper from "@mui/material/Paper";
 
 import "./bottom-nav.css";
 
-export function BottomNav() {
+export function BottomNav({ onViewChange }) {
   const [value, setValue] = React.useState(0);
-  const ref = React.useRef(null);
 
   return (
     <Box>
@@ -29,6 +28,7 @@ export function BottomNav() {
           value={value}
           onChange={(event, newValue) => {
             setValue(newValue);
+            onViewChange(newValue === 1 ? "favorites" : newValue === 2 ? "account" : "map");
           }}
         >
           <BottomNavigationAction label="Map" icon={<MapIcon />} />

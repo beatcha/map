@@ -22,7 +22,6 @@ export function FeatureCard() {
   useEffect(() => {
     const handleFeatureSelected = (event) => {
       setSelection(event.detail);
-      setRouteMessage("");
     };
     const handleRouteStatus = (event) => setRouteMessage(event.detail.message);
 
@@ -40,7 +39,6 @@ export function FeatureCard() {
   const title = getFeatureName(feature, dataset);
 
   const handleDirections = () => {
-    setRouteMessage("Finding walking directions…");
     window.dispatchEvent(
       new CustomEvent("route-to-feature", {
         detail: { destination: coordinates, dataset, featureId },
@@ -64,15 +62,17 @@ export function FeatureCard() {
         feature.properties.function !== title && (
           <p className="feature-card-type">{feature.properties.function}</p>
         )}
-      <button
-        className="feature-card-action"
-        type="button"
-        onClick={handleDirections}
-      >
-        <DirectionsWalkIcon fontSize="small" />
-        Find directions from my location
-      </button>
-      <SavePlaceButton selection={selection} name={title} />
+      <div className="feature-card-actions">
+        <button
+          className="feature-card-action"
+          type="button"
+          onClick={handleDirections}
+        >
+          <DirectionsWalkIcon fontSize="small" />
+          Find directions
+        </button>
+        <SavePlaceButton selection={selection} name={title} />
+      </div>
       {routeMessage && (
         <p className="feature-card-status" role="status">
           {routeMessage}

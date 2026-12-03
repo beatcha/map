@@ -6,37 +6,37 @@ export const DATASETS = [
   {
     slug: "art-galleries",
     file: "art-galleries.geojson",
-    icon: "../../assets/art-gallery.svg",
+    icon: "/assets/art-gallery.svg",
   },
   {
     slug: "libraries",
     file: "libraries.geojson",
-    icon: "../../assets/library.svg",
+    icon: "/assets/library.svg",
   },
   {
     slug: "tennis-courts",
     file: "tennis-courts.geojson",
-    icon: "../../assets/tennis-court.svg",
+    icon: "/assets/tennis-court.svg",
   },
   {
     slug: "universities",
     file: "universities.geojson",
-    icon: "../../assets/university.svg",
+    icon: "/assets/university.svg",
   },
   {
     slug: "play-space",
     file: "play-space.geojson",
-    icon: "../../assets/play-space.svg",
+    icon: "/assets/play-space.svg",
   },
   {
     slug: "public-toilets",
     file: "public-toilets.geojson",
-    icon: "../../assets/public-toilet.svg",
+    icon: "/assets/public-toilet.svg",
   },
   {
     slug: "community-gardens",
     file: "community-gardens.geojson",
-    icon: "../../assets/community-garden.svg",
+    icon: "/assets/community-garden.svg",
   },
 ];
 

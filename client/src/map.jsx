@@ -1,6 +1,7 @@
 import { MapContainer, TileLayer, ZoomControl } from "react-leaflet";
 import { LocationControl } from "./components/geolocation.jsx";
 import { DataLoader } from "./components/data-loader.jsx";
+import { SavedPlacesLayer } from "./components/saved-places-layer.jsx";
 import { Geocode } from "./components/geocoding.jsx";
 import { Routing } from "./components/routing.jsx";
 import { FeatureCard } from "./components/UI/FeatureCard/feature-card.jsx";
@@ -8,7 +9,7 @@ import MyLocationIcon from "@mui/icons-material/MyLocation";
 
 const apiKey = import.meta.env.VITE_THUNDERFOREST_API_KEY;
 
-export function Map() {
+export function Map({ view }) {
   const mcr = [53.483959, -2.244644];
 
   return (
@@ -29,7 +30,7 @@ export function Map() {
       {/* // leaflet ui stuff */}
       <ZoomControl />
       <LocationControl />
-      <DataLoader />
+      {view === "favorites" ? <SavedPlacesLayer /> : <DataLoader />}
       <Geocode />
       <Routing />
       <FeatureCard />

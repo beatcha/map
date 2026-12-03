@@ -21,9 +21,14 @@ db.exec(`
     feature_id TEXT NOT NULL,
     name TEXT NOT NULL,
     feature TEXT NOT NULL,
+    coordinates TEXT,
     UNIQUE(user_id, feature_id)
   );
 `);
+
+if (!db.pragma("table_info(saved_places)").some((column) => column.name === "coordinates")) {
+  db.exec("ALTER TABLE saved_places ADD COLUMN coordinates TEXT");
+}
 
 app.use(cors());
 app.use(express.json());
@@ -76,27 +81,40 @@ app.get("/api/savedPlaces/:userId", (req, res) => {
     .prepare("SELECT * FROM saved_places WHERE user_id = ? ORDER BY id DESC")
     .all(req.params.userId);
   res.json(
-    places.map((place) => ({ ...place, feature: JSON.parse(place.feature) })),
+    places.map((place) => ({
+      ...place,
+      feature: JSON.parse(place.feature),
+      coordinates: place.coordinates ? JSON.parse(place.coordinates) : null,
+    })),
   );
 });
 
 // Save a clicked map feature
 app.post("/api/savedPlaces", (req, res) => {
-  const { userId, featureId, name, feature } = req.body;
-  if (!userId || featureId == null || !name || !feature) {
+  const { userId, featureId, name, feature, coordinates } = req.body;
+  if (!userId || featureId == null || !name || !feature || !Array.isArray(coordinates)) {
     return res.status(400).json({ error: "Missing saved place details" });
   }
 
   try {
     const result = db
       .prepare(
-        "INSERT INTO saved_places (user_id, feature_id, name, feature) VALUES (?, ?, ?, ?)",
+        "INSERT INTO saved_places (user_id, feature_id, name, feature, coordinates) VALUES (?, ?, ?, ?, ?)",
       )
-      .run(userId, String(featureId), name, JSON.stringify(feature));
+      .run(userId, String(featureId), name, JSON.stringify(feature), JSON.stringify(coordinates));
     res.status(201).json({ id: result.lastInsertRowid });
   } catch {
     res.status(409).json({ error: "This place is already saved" });
   }
+});
+
+// Remove a place from a user's favourites
+app.delete("/api/savedPlaces/:userId/:featureId", (req, res) => {
+  const result = db
+    .prepare("DELETE FROM saved_places WHERE user_id = ? AND feature_id = ?")
+    .run(req.params.userId, req.params.featureId);
+  if (!result.changes) return res.status(404).json({ error: "Saved place not found" });
+  res.status(204).end();
 });
 
 app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
