@@ -46,7 +46,7 @@
   background: #f1f3f4;
 }
 
-.feature-card-directions {
+.feature-card-action {
   display: flex;
   width: 50%;
   min-height: 2.75rem;
@@ -62,7 +62,7 @@
   cursor: pointer;
 }
 
-.feature-card-directions:hover {
+.feature-card-action:hover {
   background: #105638;
 }
 

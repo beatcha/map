@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import CloseIcon from "@mui/icons-material/Close";
 import DirectionsWalkIcon from "@mui/icons-material/DirectionsWalk";
+import { SavePlaceButton } from "./save-place.jsx";
 import "./feature-card.css";
 
 function getFeatureName(feature, dataset) {
@@ -64,13 +65,14 @@ export function FeatureCard() {
           <p className="feature-card-type">{feature.properties.function}</p>
         )}
       <button
-        className="feature-card-directions"
+        className="feature-card-action"
         type="button"
         onClick={handleDirections}
       >
         <DirectionsWalkIcon fontSize="small" />
         Find directions from my location
       </button>
+      <SavePlaceButton selection={selection} name={title} />
       {routeMessage && (
         <p className="feature-card-status" role="status">
           {routeMessage}

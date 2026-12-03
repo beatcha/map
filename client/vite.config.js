@@ -6,4 +6,9 @@ export default defineConfig({
   optimizeDeps: {
     include: ["@emotion/styled"],
   },
+  server: {
+    proxy: {
+      "/api": "http://localhost:3001",
+    },
+  },
 });
