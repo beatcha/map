@@ -32,10 +32,10 @@ export function Routing() {
 
       try {
         const response = await fetch(url, {
-          headers: { Authorization: API_KEY },
+          //   headers: { Authorization: API_KEY },
         });
-        if (!response.ok)
-          throw new Error(`Directions request failed (${response.status})`);
+        // if (!response.ok)
+        //   throw new Error(`Directions request failed (${response.status})`);
 
         const data = await response.json();
         const route = data.features?.[0]?.geometry?.coordinates;
