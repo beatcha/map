@@ -2,11 +2,14 @@ import "dotenv/config";
 import cors from "cors";
 import crypto from "node:crypto";
 import express from "express";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 import Database from "better-sqlite3";
 
 const app = express();
 const db = new Database("database.db");
-const PORT = 3001;
+const PORT = Number(process.env.PORT) || 3001;
+const PROJECT_DIR = path.dirname(fileURLToPath(import.meta.url));
 
 db.exec(`
   CREATE TABLE IF NOT EXISTS users (
@@ -115,6 +118,11 @@ app.delete("/api/savedPlaces/:userId/:featureId", (req, res) => {
     .run(req.params.userId, req.params.featureId);
   if (!result.changes) return res.status(404).json({ error: "Saved place not found" });
   res.status(204).end();
+});
+
+app.use(express.static(path.join(PROJECT_DIR, "dist")));
+app.get("/{*path}", (req, res) => {
+  res.sendFile(path.join(PROJECT_DIR, "dist", "index.html"));
 });
 
 app.listen(PORT, () => console.log(`Server running on port ${PORT}`));

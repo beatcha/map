@@ -27,8 +27,8 @@
   "computeResources": [
     {
       "name": "default",
-      "runtime": "nodejs22.x",
-      "entrypoint": "app.jsx"
+      "runtime": "nodejs24.x",
+      "entrypoint": "server.js"
     }
   ]
 }

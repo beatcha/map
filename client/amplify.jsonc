@@ -1,0 +1,8 @@
+{
+  "name": "mobile-web",
+  "deploy": {
+    "install": "sudo yum install -y make gcc-c++ && npm ci",
+    "build": "npm run build",
+    "output_directory": ".amplify-hosting"
+  }
+}
