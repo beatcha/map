@@ -15,6 +15,16 @@ function getFeatureName(feature, dataset) {
   );
 }
 
+const FEATURE_TYPE_LABELS = {
+  "art-galleries": "Art gallery",
+  libraries: "Library",
+  universities: "University",
+};
+
+function getFeatureType(dataset) {
+  return FEATURE_TYPE_LABELS[dataset] ?? null;
+}
+
 export function FeatureCard() {
   const [selection, setSelection] = useState(null);
   const [routeMessage, setRouteMessage] = useState("");
@@ -24,7 +34,6 @@ export function FeatureCard() {
       setSelection(event.detail);
     };
     const handleRouteStatus = (event) => setRouteMessage(event.detail.message);
-
     window.addEventListener("feature-selected", handleFeatureSelected);
     window.addEventListener("route-status", handleRouteStatus);
     return () => {
@@ -37,6 +46,7 @@ export function FeatureCard() {
 
   const { feature, coordinates, dataset, featureId } = selection;
   const title = getFeatureName(feature, dataset);
+  const featureType = getFeatureType(dataset);
 
   const handleDirections = () => {
     window.dispatchEvent(
@@ -58,8 +68,13 @@ export function FeatureCard() {
       </button>
 
       <h2 id="feature-card-title">{title}</h2>
+      {featureType && (
+        <p className="feature-card-type">
+          <strong>Feature type:</strong> {featureType}
+        </p>
+      )}
       {feature.properties?.function &&
-        feature.properties.function !== title && (
+        feature.properties.function !== title && !featureType && (
           <p className="feature-card-type">{feature.properties.function}</p>
         )}
       <div className="feature-card-actions">

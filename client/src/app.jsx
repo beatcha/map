@@ -22,10 +22,15 @@ function App() {
   return (
     <>
       {mapView !== "account" && (
-        <Map view={mapView} selectedDatasets={selectedDatasets} />
+        <Map
+          key={`map-${mapView}`}
+          view={mapView}
+          selectedDatasets={selectedDatasets}
+        />
       )}
       {mapView !== "account" && (
         <SearchBar
+          key={`filter-${mapView}`}
           selectedDatasets={selectedDatasets}
           onChange={toggleDataset}
         />
