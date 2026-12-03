@@ -11,6 +11,7 @@ listed-building
 /w3
 /w4
 /w5
+/w11
 *.tmp
 client/node_modules
 *.DS_Store
