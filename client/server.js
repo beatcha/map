@@ -2,14 +2,11 @@ import "dotenv/config";
 import cors from "cors";
 import crypto from "node:crypto";
 import express from "express";
-import path from "node:path";
-import { fileURLToPath } from "node:url";
 import Database from "better-sqlite3";
 
 const app = express();
 const db = new Database("database.db");
-const PORT = Number(process.env.PORT) || 3001;
-const PROJECT_DIR = path.dirname(fileURLToPath(import.meta.url));
+const PORT = 3001;
 
 db.exec(`
   CREATE TABLE IF NOT EXISTS users (
@@ -29,15 +26,11 @@ db.exec(`
   );
 `);
 
-if (
-  !db
-    .pragma("table_info(saved_places)")
-    .some((column) => column.name === "coordinates")
-) {
+if (!db.pragma("table_info(saved_places)").some((column) => column.name === "coordinates")) {
   db.exec("ALTER TABLE saved_places ADD COLUMN coordinates TEXT");
 }
 
-app.use("public", cors());
+app.use(cors());
 app.use(express.json());
 
 function hashPassword(password, salt = crypto.randomBytes(16).toString("hex")) {
@@ -99,13 +92,7 @@ app.get("/api/savedPlaces/:userId", (req, res) => {
 // Save a clicked map feature
 app.post("/api/savedPlaces", (req, res) => {
   const { userId, featureId, name, feature, coordinates } = req.body;
-  if (
-    !userId ||
-    featureId == null ||
-    !name ||
-    !feature ||
-    !Array.isArray(coordinates)
-  ) {
+  if (!userId || featureId == null || !name || !feature || !Array.isArray(coordinates)) {
     return res.status(400).json({ error: "Missing saved place details" });
   }
 
@@ -114,13 +101,7 @@ app.post("/api/savedPlaces", (req, res) => {
       .prepare(
         "INSERT INTO saved_places (user_id, feature_id, name, feature, coordinates) VALUES (?, ?, ?, ?, ?)",
       )
-      .run(
-        userId,
-        String(featureId),
-        name,
-        JSON.stringify(feature),
-        JSON.stringify(coordinates),
-      );
+      .run(userId, String(featureId), name, JSON.stringify(feature), JSON.stringify(coordinates));
     res.status(201).json({ id: result.lastInsertRowid });
   } catch {
     res.status(409).json({ error: "This place is already saved" });
@@ -132,14 +113,8 @@ app.delete("/api/savedPlaces/:userId/:featureId", (req, res) => {
   const result = db
     .prepare("DELETE FROM saved_places WHERE user_id = ? AND feature_id = ?")
     .run(req.params.userId, req.params.featureId);
-  if (!result.changes)
-    return res.status(404).json({ error: "Saved place not found" });
+  if (!result.changes) return res.status(404).json({ error: "Saved place not found" });
   res.status(204).end();
-});
-
-app.use(express.static(path.join(PROJECT_DIR, "dist")));
-app.get("/{*path}", (req, res) => {
-  res.sendFile(path.join(PROJECT_DIR, "dist", "index.html"));
 });
 
 app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
