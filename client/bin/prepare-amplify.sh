@@ -1,3 +1,4 @@
+#!/usr/bin/env bash
 set -euo pipefail
 
 PROJECT_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -30,5 +31,5 @@ cp "$PROJECT_ROOT/deploy-manifest.json" "$OUTPUT_DIR/deploy-manifest.json"
 
 (
   cd "$COMPUTE_DIR"
-  npm install --omit=dev
+  npm ci --omit=dev
 )
