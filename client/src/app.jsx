@@ -3,7 +3,7 @@ import { useState } from "react";
 import { Map } from "./map.jsx";
 import { BottomNav } from "./components/UI/BottomNav/bottom-nav.jsx";
 import { AccountPage } from "./components/UI/BottomNav/account-page.jsx";
-import { SearchBar } from "./components/UI/Search/filter.jsx";
+import { SearchBar } from "./components/UI/Filter/filter.jsx";
 
 import "leaflet/dist/leaflet.css";
 

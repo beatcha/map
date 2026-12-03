@@ -17,7 +17,7 @@ export function LocationControl() {
   useEffect(() => {
     const handleLocationFound = (e) => {
       setPosition(e.latlng);
-      map.flyTo(e.latlng, map.getZoom());
+      map.flyTo(e.latlng, map.getZoom() * 1.25);
     };
 
     map.on("locationfound", handleLocationFound);
