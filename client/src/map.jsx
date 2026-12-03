@@ -9,7 +9,7 @@ import MyLocationIcon from "@mui/icons-material/MyLocation";
 
 const apiKey = import.meta.env.VITE_THUNDERFOREST_API_KEY;
 
-export function Map({ view }) {
+export function Map({ view, selectedDatasets = [] }) {
   const mcr = [53.483959, -2.244644];
 
   return (
@@ -30,7 +30,7 @@ export function Map({ view }) {
       {/* // leaflet ui stuff */}
       <ZoomControl />
       <LocationControl />
-      {view === "favorites" ? <SavedPlacesLayer /> : <DataLoader />}
+      {view === "favorites" ? <SavedPlacesLayer /> : <DataLoader selectedDatasets={selectedDatasets} />}
       <Geocode />
       <Routing />
       <FeatureCard />

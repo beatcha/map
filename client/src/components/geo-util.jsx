@@ -38,20 +38,66 @@ export const DATASETS = [
     file: "community-gardens.geojson",
     icon: "/assets/community-garden.svg",
   },
+  {
+    slug: "green-space",
+    file: "manchester-green-space.geojson",
+    icon: "/assets/green-space.svg",
+  },
 ];
 
 // Returns [lat, lng] in standard WGS84 for any feature
 export function getFeatureCoords(feature, crsName) {
+  const geometry = feature.geometry;
+  let point;
+  if (geometry?.type === "Point") {
+    point = geometry.coordinates;
+  } else {
+    const rings = [];
+    const collectRings = (coordinates) => {
+      if (!Array.isArray(coordinates) || coordinates.length === 0) return;
+      if (typeof coordinates[0] === "number") {
+        rings.push(coordinates);
+      } else if (Array.isArray(coordinates[0]) && typeof coordinates[0][0] === "number") {
+        rings.push(coordinates);
+      } else {
+        coordinates.forEach(collectRings);
+      }
+    };
+    collectRings(geometry?.coordinates);
+    const outerRing = rings[0];
+    if (outerRing?.length) {
+      const vertices = outerRing.filter(
+        (coordinate) => Array.isArray(coordinate) && Number.isFinite(coordinate[0]) && Number.isFinite(coordinate[1]),
+      );
+      if (vertices.length) {
+        point = [
+          vertices.reduce((sum, coordinate) => sum + coordinate[0], 0) / vertices.length,
+          vertices.reduce((sum, coordinate) => sum + coordinate[1], 0) / vertices.length,
+        ];
+      }
+    }
+  }
+
+  if (
+    !Array.isArray(point) ||
+    point.length < 2 ||
+    !Number.isFinite(point[0]) ||
+    !Number.isFinite(point[1])
+  ) {
+    return [NaN, NaN];
+  }
+
   let lng, lat;
-  const point = feature.geometry?.coordinates?.[0]?.[0]?.[0];
 
   if (crsName === "urn:ogc:def:crs:OGC:1.3:CRS84") {
     [lng, lat] = point;
   } else if (crsName === "urn:ogc:def:crs:EPSG::27700") {
-    const [easting, northing] = point;
-    [lng, lat] = proj4(osgb36, wgs84, [easting, northing]);
+    if (typeof proj4 !== "function") return [NaN, NaN];
+    [lng, lat] = proj4(osgb36, wgs84, point);
   } else if (crsName === "EPSG:4326") {
-    [lng, lat] = feature.geometry.coordinates;
+    [lng, lat] = point;
+  } else {
+    return [NaN, NaN];
   }
 
   return [lat, lng];

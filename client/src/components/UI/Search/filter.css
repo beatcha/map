@@ -1,0 +1,99 @@
+.feature-filter {
+  position: absolute;
+  z-index: 1000;
+  top: 16px;
+  left: 50%;
+  width: min(420px, calc(100% - 32px));
+  transform: translateX(-50%);
+  font: 500 14px/1.2 Arial, sans-serif;
+}
+
+.feature-filter-trigger {
+  display: flex;
+  width: 100%;
+  min-height: 44px;
+  box-sizing: border-box;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 14px;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.16);
+  color: #555;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+}
+
+.feature-filter-trigger svg {
+  color: #333;
+}
+
+.feature-filter-trigger > span:first-of-type {
+  flex: 1;
+}
+
+.feature-filter-count {
+  display: grid;
+  width: 22px;
+  height: 22px;
+  place-items: center;
+  border-radius: 50%;
+  background: #237a57;
+  color: #fff;
+  font-size: 12px;
+}
+
+.feature-filter-options {
+  display: grid;
+  gap: 6px;
+  max-height: min(48vh, 360px);
+  box-sizing: border-box;
+  overflow-y: auto;
+  margin: 8px 0 0;
+  padding: 10px 14px 12px;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.16);
+  color: #252525;
+  font: inherit;
+}
+
+.feature-filter-options legend {
+  padding: 0 4px;
+  font-weight: 700;
+}
+
+.feature-filter-option {
+  display: flex;
+  min-height: 28px;
+  align-items: center;
+  gap: 9px;
+  cursor: pointer;
+}
+
+.feature-filter-option input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: #237a57;
+}
+
+.feature-filter-option img {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+}
+
+@media (max-width: 480px) {
+  .feature-filter {
+    top: 12px;
+    width: calc(100% - 24px);
+  }
+
+  .feature-filter-options {
+    max-height: 42vh;
+  }
+}
