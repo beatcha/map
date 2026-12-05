@@ -16,3 +16,4 @@ listed-building
 *.DS_Store
 .Vite
 sprint1/
+/client
