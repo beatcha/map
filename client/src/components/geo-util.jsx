@@ -41,7 +41,7 @@ export const DATASETS = [
   {
     slug: "better-facilities",
     label: "Better facilities",
-    api: "/api/openactive/better/facility-uses",
+    api: "https://better-admin.org.uk/api/openactive/better/facility-uses",
     icon: "/assets/better.svg",
   },
 ];

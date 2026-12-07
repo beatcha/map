@@ -8,7 +8,7 @@ import { DatabaseSync } from "node:sqlite";
 
 const app = express();
 const db = new DatabaseSync("database.db");
-const PORT = Number(process.env.PORT) || 3001;
+const PORT = Number(process.env.PORT) || 3000;
 const PROJECT_DIR = path.dirname(fileURLToPath(import.meta.url));
 
 db.exec(`
