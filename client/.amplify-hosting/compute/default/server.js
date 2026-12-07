@@ -4,11 +4,11 @@ import crypto from "node:crypto";
 import express from "express";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import Database from "better-sqlite3";
+import { DatabaseSync } from "node:sqlite";
 
 const app = express();
-const db = new Database("database.db");
-const PORT = Number(process.env.PORT) || 3001;
+const db = new DatabaseSync("database.db");
+const PORT = Number(process.env.PORT) || 3000;
 const PROJECT_DIR = path.dirname(fileURLToPath(import.meta.url));
 
 db.exec(`
@@ -29,12 +29,41 @@ db.exec(`
   );
 `);
 
-if (!db.pragma("table_info(saved_places)").some((column) => column.name === "coordinates")) {
+if (
+  !db
+    .prepare("PRAGMA table_info(saved_places)")
+    .all()
+    .some((column) => column.name === "coordinates")
+) {
   db.exec("ALTER TABLE saved_places ADD COLUMN coordinates TEXT");
 }
 
 app.use(cors());
 app.use(express.json());
+
+app.get("/api/openactive/better/facility-uses", async (req, res) => {
+  const upstreamUrl = new URL(
+    `/api/openactive/better/facility-uses${req.url.includes("?") ? req.url.slice(req.url.indexOf("?")) : ""}`,
+    "https://better-admin.org.uk",
+  );
+
+  try {
+    const response = await fetch(upstreamUrl);
+    if (!response.ok) {
+      return res.status(response.status).json({ error: "Better API request failed" });
+    }
+
+    const feed = await response.json();
+    if (feed.next) {
+      const nextUrl = new URL(feed.next);
+      feed.next = `${nextUrl.pathname}${nextUrl.search}`;
+    }
+    res.set("Cache-Control", "public, max-age=300").json(feed);
+  } catch (error) {
+    console.error("Better API proxy failed:", error);
+    res.status(502).json({ error: "Could not load Better facilities" });
+  }
+});
 
 function hashPassword(password, salt = crypto.randomBytes(16).toString("hex")) {
   const hash = crypto.scryptSync(password, salt, 64).toString("hex");
@@ -95,7 +124,13 @@ app.get("/api/savedPlaces/:userId", (req, res) => {
 // Save a clicked map feature
 app.post("/api/savedPlaces", (req, res) => {
   const { userId, featureId, name, feature, coordinates } = req.body;
-  if (!userId || featureId == null || !name || !feature || !Array.isArray(coordinates)) {
+  if (
+    !userId ||
+    featureId == null ||
+    !name ||
+    !feature ||
+    !Array.isArray(coordinates)
+  ) {
     return res.status(400).json({ error: "Missing saved place details" });
   }
 
@@ -104,7 +139,13 @@ app.post("/api/savedPlaces", (req, res) => {
       .prepare(
         "INSERT INTO saved_places (user_id, feature_id, name, feature, coordinates) VALUES (?, ?, ?, ?, ?)",
       )
-      .run(userId, String(featureId), name, JSON.stringify(feature), JSON.stringify(coordinates));
+      .run(
+        userId,
+        String(featureId),
+        name,
+        JSON.stringify(feature),
+        JSON.stringify(coordinates),
+      );
     res.status(201).json({ id: result.lastInsertRowid });
   } catch {
     res.status(409).json({ error: "This place is already saved" });
@@ -116,7 +157,8 @@ app.delete("/api/savedPlaces/:userId/:featureId", (req, res) => {
   const result = db
     .prepare("DELETE FROM saved_places WHERE user_id = ? AND feature_id = ?")
     .run(req.params.userId, req.params.featureId);
-  if (!result.changes) return res.status(404).json({ error: "Saved place not found" });
+  if (!result.changes)
+    return res.status(404).json({ error: "Saved place not found" });
   res.status(204).end();
 });
 

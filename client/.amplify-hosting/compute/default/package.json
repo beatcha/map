@@ -10,7 +10,7 @@
     "preview": "vite preview"
   },
   "engines": {
-    "node": ">=22 <23"
+    "node": ">=22.13"
   },
   "devDependencies": {
     "vite": "^8.3.4"
@@ -21,7 +21,6 @@
     "@mui/icons-material": "^9.6.0",
     "@mui/material": "^9.6.0",
     "@vitejs/plugin-react": "^6.3.0",
-    "better-sqlite3": "^13.2.0",
     "cors": "^2.8.6",
     "dotenv": "^18.0.10",
     "express": "^5.3.0",
@@ -31,13 +30,10 @@
     "react-dom": "^19.3.1",
     "react-leaflet": "^5.0.0-rc.2",
     "react-leaflet-custom-control": "^1.5.0",
-    "react-native": "^0.88.1",
     "react-router-dom": "^7.18.7",
-    "request": "^2.88.2",
     "styled-components": "^6.7.0"
   },
   "allowScripts": {
-    "fsevents@2.3.3": true,
-    "better-sqlite3@13.2.0": true
+    "fsevents@2.3.3": true
   }
 }

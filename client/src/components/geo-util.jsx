@@ -58,7 +58,10 @@ export function getFeatureCoords(feature, crsName) {
       if (!Array.isArray(coordinates) || coordinates.length === 0) return;
       if (typeof coordinates[0] === "number") {
         rings.push(coordinates);
-      } else if (Array.isArray(coordinates[0]) && typeof coordinates[0][0] === "number") {
+      } else if (
+        Array.isArray(coordinates[0]) &&
+        typeof coordinates[0][0] === "number"
+      ) {
         rings.push(coordinates);
       } else {
         coordinates.forEach(collectRings);
@@ -68,12 +71,17 @@ export function getFeatureCoords(feature, crsName) {
     const outerRing = rings[0];
     if (outerRing?.length) {
       const vertices = outerRing.filter(
-        (coordinate) => Array.isArray(coordinate) && Number.isFinite(coordinate[0]) && Number.isFinite(coordinate[1]),
+        (coordinate) =>
+          Array.isArray(coordinate) &&
+          Number.isFinite(coordinate[0]) &&
+          Number.isFinite(coordinate[1]),
       );
       if (vertices.length) {
         point = [
-          vertices.reduce((sum, coordinate) => sum + coordinate[0], 0) / vertices.length,
-          vertices.reduce((sum, coordinate) => sum + coordinate[1], 0) / vertices.length,
+          vertices.reduce((sum, coordinate) => sum + coordinate[0], 0) /
+            vertices.length,
+          vertices.reduce((sum, coordinate) => sum + coordinate[1], 0) /
+            vertices.length,
         ];
       }
     }
