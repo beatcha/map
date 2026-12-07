@@ -1,3 +1,4 @@
+/* Float the filter above the map */
 .feature-filter {
   position: absolute;
   z-index: 1000;
@@ -5,9 +6,12 @@
   left: 50%;
   width: min(420px, calc(100% - 32px));
   transform: translateX(-50%);
-  font: 500 14px/1.2 Arial, sans-serif;
+  font:
+    500 14px/1.2 Arial,
+    sans-serif;
 }
 
+/* Main button opens the checkbox list and shows the active selection count */
 .feature-filter-trigger {
   display: flex;
   width: 100%;
@@ -45,6 +49,7 @@
   font-size: 12px;
 }
 
+/* Scroll the options panel when many dataset types are available */
 .feature-filter-options {
   display: grid;
   gap: 6px;

@@ -3,16 +3,19 @@ import SortIcon from "@mui/icons-material/Sort";
 import { useState } from "react";
 import "./filter.css";
 
+// Uses slug when no custom label is provided
 const labelFor = (slug) =>
   slug.replaceAll("-", " ").replace(/\b\w/g, (letter) => letter.toUpperCase());
 
 export function SearchBar({ selectedDatasets, onChange }) {
+  // Keep the map overlay's public component separate from its filter details
   return (
     <FeatureFilter selectedDatasets={selectedDatasets} onChange={onChange} />
   );
 }
 
 function FeatureFilter({ selectedDatasets, onChange }) {
+  // Keep the checkbox list collapsed until the user opens the filter
   const [isOpen, setIsOpen] = useState(false);
 
   return (
@@ -33,6 +36,7 @@ function FeatureFilter({ selectedDatasets, onChange }) {
         )}
       </button>
       {isOpen && (
+        // Fieldset groups the checkboxes
         <fieldset
           className="feature-filter-options"
           id="feature-filter-options"

@@ -2,14 +2,14 @@ import { MapContainer, TileLayer, ZoomControl } from "react-leaflet";
 import { LocationControl } from "./components/geolocation.jsx";
 import { DataLoader } from "./components/data-loader.jsx";
 import { SavedPlacesLayer } from "./components/saved-places-layer.jsx";
-import { Geocode } from "./components/geocoding.jsx";
 import { Routing } from "./components/routing.jsx";
 import { FeatureCard } from "./components/UI/FeatureCard/feature-card.jsx";
-import MyLocationIcon from "@mui/icons-material/MyLocation";
 
 const apiKey = import.meta.env.VITE_THUNDERFOREST_API_KEY;
 
+// Compose the map and its overlays, the active view decides which markers appear
 export function Map({ view, selectedDatasets = [] }) {
+  // Default the map to Manchester
   const mcr = [53.483959, -2.244644];
 
   return (
@@ -27,11 +27,15 @@ export function Map({ view, selectedDatasets = [] }) {
         url="https://api.thunderforest.com/atlas/{z}/{x}/{y}{r}.png?apikey={apikey}"
       />
 
-      {/* // leaflet ui stuff */}
+      {/* Map controls and overlays live inside MapContainer so they can use Leaflet functions */}
       <ZoomControl />
       <LocationControl />
-      {view === "favorites" ? <SavedPlacesLayer /> : <DataLoader selectedDatasets={selectedDatasets} />}
-      <Geocode />
+      {view === "favorites" ? (
+        <SavedPlacesLayer />
+      ) : (
+        <DataLoader selectedDatasets={selectedDatasets} />
+      )}
+
       <Routing />
       <FeatureCard />
     </MapContainer>

@@ -1,3 +1,4 @@
+/* Details card floats above the fixed navigation without blocking the map */
 .feature-card {
   position: absolute;
   z-index: 1000;
@@ -27,6 +28,7 @@
   color: #5f6368;
 }
 
+/* Close action at the card's upper-right corner */
 .feature-card-close {
   position: absolute;
   top: 0.75rem;
@@ -46,6 +48,7 @@
   background: #f1f3f4;
 }
 
+/* Directions and save actions equal space in the card footer */
 .feature-card-actions {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -98,6 +101,7 @@
   font-size: 0.875rem;
 }
 
+/* On wider screens, dock the card at the lower-right edge of the map */
 @media (min-width: 600px) {
   .feature-card {
     right: 1.5rem;

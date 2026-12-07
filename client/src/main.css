@@ -1,8 +1,10 @@
+/* Fill the viewport with the map and keep it behind the controls */
 .leaflet-container {
   height: 100vh;
   z-index: 0;
 }
 
+/* Keep the locate and zoom controls in one column */
 .leaflet-container {
   --map-control-top: clamp(4.5rem, 10vh, 6.5rem);
   --map-control-size: 35px;
@@ -20,6 +22,7 @@
 }
 
 #location-button {
+  /* Reset default button styling to match Leaflet's square map controls */
   all: unset;
   box-sizing: border-box;
   display: flex;
@@ -40,6 +43,7 @@
 }
 
 .leaflet-control-zoom {
+  /* Place zoom directly below the location button */
   margin-top: calc(
     var(--map-control-top) + var(--map-control-size) + var(--map-control-gap)
   ) !important;

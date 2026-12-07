@@ -6,7 +6,9 @@ import { DATASETS } from "./geo-util.jsx";
 export function SavedPlacesLayer() {
   const [places, setPlaces] = useState([]);
 
+  // Load saved places for the locally signed-in user, anonymous users see none
   useEffect(() => {
+    // Stores the signed-in user ID in browser local storage
     const userId = localStorage.getItem("userId");
     if (!userId) {
       setPlaces([]);
@@ -14,6 +16,7 @@ export function SavedPlacesLayer() {
     }
 
     let cancelled = false;
+    // Encode user IDs before placing them in the request
     fetch(`/api/savedPlaces/${encodeURIComponent(userId)}`)
       .then((response) => {
         if (!response.ok) throw new Error("Could not load saved places");
@@ -32,13 +35,16 @@ export function SavedPlacesLayer() {
     };
   }, []);
 
+  // Recreate markers from main map
   return places.map((place) => {
     const coordinates = place.coordinates;
     if (!Array.isArray(coordinates) || coordinates.length !== 2) return null;
 
+    // Split only at the first colon so feature IDs may themselves contain colons
     const [dataset, ...idParts] = place.feature_id.split(":");
     const featureId = idParts.join(":");
     const datasetInfo = DATASETS.find((item) => item.slug === dataset);
+    // Older dataset entries can still use Leaflet's default icon
     const icon = datasetInfo
       ? L.icon({
           iconUrl: datasetInfo.icon,

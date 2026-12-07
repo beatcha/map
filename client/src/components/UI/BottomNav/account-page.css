@@ -1,3 +1,4 @@
+/* Full-screen account view, leaving room for the fixed bottom navigation. */
 .account-page {
   position: fixed;
   z-index: 1000;
@@ -19,6 +20,7 @@
   font-size: 1.75rem;
 }
 
+/* Account page */
 .account-settings {
   padding: 1.25rem;
   border-radius: 1rem;
@@ -31,6 +33,7 @@
   font-size: 1.15rem;
 }
 
+/* Put login and registration choices side by side */
 .account-page-tabs {
   display: flex;
   gap: 0.5rem;
@@ -58,6 +61,7 @@
   font-weight: 600;
 }
 
+/* Stack credentials */
 .account-page-form {
   display: grid;
   gap: 0.9rem;

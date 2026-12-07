@@ -8,8 +8,10 @@ export function Routing() {
   const [coordinates, setCoordinates] = useState([]);
   const map = useMap();
 
+  // Receive destinations from feature cards and clear any previously drawn route
   useEffect(() => {
     const handleRouteRequest = (event) => {
+      // A new destination removes the previous line while its route is fetched
       setDestination(event.detail.destination);
       setCoordinates([]);
     };
@@ -19,32 +21,36 @@ export function Routing() {
       window.removeEventListener("route-to-feature", handleRouteRequest);
   }, []);
 
+  // Once a destination exists, get the user's position and ask ORS
   useEffect(() => {
     if (!destination) return undefined;
 
     let cancelled = false;
 
     const handleLocationFound = async (event) => {
+      // Use the fresh browser location as the route's start point.
       const { lat, lng } = event.latlng;
       const [destinationLat, destinationLng] = destination;
 
+      // ORS takes longitude/latitude pairs; Leaflet provides lat/lng.
       const url = `https://api.heigit.org/openrouteservice/v2/directions/foot-walking?api_key=${API_KEY}=&start=${lng},${lat}&end=${destinationLng},${destinationLat}`;
 
       try {
-        const response = await fetch(url, {
-          //   headers: { Authorization: API_KEY },
-        });
-        // if (!response.ok)
-        //   throw new Error(`Directions request failed (${response.status})`);
+        const response = await fetch(url);
 
+        // Directions are returned as a GeoJSON FeatureCollection
         const data = await response.json();
         const route = data.features?.[0]?.geometry?.coordinates;
+
+        // Error catching
         if (!route?.length) throw new Error("No walking route was returned");
 
+        // Convert the returned GeoJSON [lng, lat] points for Leaflet's [lat, lng].
         const leafletCoordinates = route.map(([routeLng, routeLat]) => [
           routeLat,
           routeLng,
         ]);
+        // Do not let a response for an old destination overwrite a newer request
         if (cancelled) return;
 
         setCoordinates(leafletCoordinates);
@@ -58,6 +64,7 @@ export function Routing() {
       console.error("Could not get your location for routing:", event.message);
     };
 
+    // Listen before locating, since Leaflet reports location asynchronously
     map.on("locationfound", handleLocationFound);
     map.on("locationerror", handleLocationError);
     map.locate({ setView: false });
@@ -69,6 +76,7 @@ export function Routing() {
     };
   }, [destination, map]);
 
+  // Render no overlay until a complete route has been received
   if (coordinates.length === 0) return null;
 
   return (

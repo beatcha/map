@@ -7,14 +7,18 @@ export function SavePlaceButton({ selection, name }) {
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
   const userId = localStorage.getItem("userId");
+  // Include the dataset slug because IDs can overlap between source datasets
   const featureId = `${selection.dataset}:${selection.featureId}`;
 
+  // Check the user's saved list whenever the selected feature changes
   useEffect(() => {
     let cancelled = false;
+    // Reset stale selection state before checking the selected feature
     setIsSaved(false);
     setMessage("");
     if (!userId) return;
 
+    // Encode the identifier
     fetch(`/api/savedPlaces/${encodeURIComponent(userId)}`)
       .then((response) => {
         if (!response.ok) throw new Error("Could not check saved places");
@@ -34,6 +38,7 @@ export function SavePlaceButton({ selection, name }) {
     };
   }, [userId, featureId]);
 
+  // Move to persistent storeage or delete this feature through the API and then update button state
   async function toggleSaved() {
     if (!userId) {
       setMessage("Log in to save places");
@@ -43,6 +48,7 @@ export function SavePlaceButton({ selection, name }) {
     setBusy(true);
     setMessage("");
     try {
+      // Send a delete for an existing favourite, otherwise create a saved snapshot
       const response = isSaved
         ? await fetch(
             `/api/savedPlaces/${encodeURIComponent(userId)}/${encodeURIComponent(featureId)}`,
@@ -62,6 +68,7 @@ export function SavePlaceButton({ selection, name }) {
             }),
           });
 
+      // Keep the current UI state if the server rejected the requested change
       if (!response.ok) {
         const result = await response.json();
         throw new Error(result.error || "Could not update saved place");

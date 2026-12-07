@@ -10,8 +10,7 @@ import FavoriteIcon from "@mui/icons-material/Favorite";
 import AccountCircleIcon from "@mui/icons-material/AccountCircle";
 import Paper from "@mui/material/Paper";
 
-import "./bottom-nav.css";
-
+// Bottom navigation component
 export function BottomNav({ onViewChange }) {
   const [value, setValue] = React.useState(0);
 
@@ -28,7 +27,9 @@ export function BottomNav({ onViewChange }) {
           value={value}
           onChange={(event, newValue) => {
             setValue(newValue);
-            onViewChange(newValue === 1 ? "favorites" : newValue === 2 ? "account" : "map");
+            onViewChange(
+              newValue === 1 ? "favorites" : newValue === 2 ? "account" : "map",
+            );
           }}
         >
           <BottomNavigationAction label="Map" icon={<MapIcon />} />

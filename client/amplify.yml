@@ -1,4 +1,5 @@
 version: 1
+# Install the declared Node version and dependencies, then package build
 frontend:
   phases:
     preBuild:
