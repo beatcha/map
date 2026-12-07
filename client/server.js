@@ -45,7 +45,7 @@ app.use(cors());
 // Parse JSON request bodies before API handlers access req.body
 app.use(express.json());
 
-// Create proxy for the bette  facility feed so the browser can access it through this server
+// Create proxy for the better facility feed so the browser can access it through this server
 app.get("/api/openactive/better/facility-uses", async (req, res) => {
   const upstreamUrl = new URL(
     `/api/openactive/better/facility-uses${req.url.includes("?") ? req.url.slice(req.url.indexOf("?")) : ""}`,
@@ -61,7 +61,7 @@ app.get("/api/openactive/better/facility-uses", async (req, res) => {
     }
 
     const feed = await response.json();
-    // Convert absolute pagination URLs to paths so subsequent pages use this proxy.
+    // Convert absolute pagination URLs to paths
     if (feed.next) {
       const nextUrl = new URL(feed.next);
       feed.next = `${nextUrl.pathname}${nextUrl.search}`;
@@ -85,14 +85,14 @@ function checkPassword(password, saved) {
   return hashPassword(password, salt) === `${salt}:${hash}`;
 }
 
-// Register an account or verify credentials for an existing account.
+// Register an account or verify credentials for an existing account
 app.post("/api/auth/:mode", (req, res) => {
   const { username, password } = req.body;
   if (!username || !password) {
     return res.status(400).json({ error: "Enter a username and password" });
   }
 
-  // Registration creates a random ID and relies on the unique username constraint.
+  // Registration creates a random ID and relies on the unique username
   if (req.params.mode === "register") {
     const id = crypto.randomUUID();
     try {
@@ -105,7 +105,7 @@ app.post("/api/auth/:mode", (req, res) => {
     }
   }
 
-  // Login returns the same public account fields as registration.
+  // Login returns the same public account fields as registration
   if (req.params.mode === "login") {
     const user = db
       .prepare("SELECT * FROM users WHERE username = ?")
@@ -119,12 +119,12 @@ app.post("/api/auth/:mode", (req, res) => {
   res.status(404).json({ error: "Unknown action" });
 });
 
-// Return a user's saved places with their stored JSON fields decoded.
+// Return a user saved places with their stored JSON fields
 app.get("/api/savedPlaces/:userId", (req, res) => {
   const places = db
     .prepare("SELECT * FROM saved_places WHERE user_id = ? ORDER BY id DESC")
     .all(req.params.userId);
-  // Features and coordinates are stored as JSON text in SQLite.
+  // Features and coordinates are stored as JSON text in SQLite
   res.json(
     places.map((place) => ({
       ...place,
@@ -134,7 +134,7 @@ app.get("/api/savedPlaces/:userId", (req, res) => {
   );
 });
 
-// Save the selected feature snapshot and its map coordinates for later display.
+// Save the selected feature snapshot and its map coordinates for later display
 app.post("/api/savedPlaces", (req, res) => {
   const { userId, featureId, name, feature, coordinates } = req.body;
   if (
@@ -147,7 +147,7 @@ app.post("/api/savedPlaces", (req, res) => {
     return res.status(400).json({ error: "Missing saved place details" });
   }
 
-  // The unique user/feature key prevents duplicate favourites.
+  // The unique user/feature key prevents duplicate favourites
   try {
     const result = db
       .prepare(
@@ -166,18 +166,17 @@ app.post("/api/savedPlaces", (req, res) => {
   }
 });
 
-// Delete one saved feature and report when no matching row existed.
+// Delete one saved feature and report when no matching row existed
 app.delete("/api/savedPlaces/:userId/:featureId", (req, res) => {
   const result = db
     .prepare("DELETE FROM saved_places WHERE user_id = ? AND feature_id = ?")
     .run(req.params.userId, req.params.featureId);
-  // SQLite reports zero changes when the requested favourite did not exist.
+  // SQLite reports zero changes when the requested favourite did not exist
   if (!result.changes)
     return res.status(404).json({ error: "Saved place not found" });
   res.status(204).end();
 });
 
-// Serve the built client and route other browser paths back to its entry page.
 app.use(express.static(path.join(PROJECT_DIR, "dist")));
 app.get("/{*path}", (req, res) => {
   res.sendFile(path.join(PROJECT_DIR, "dist", "index.html"));

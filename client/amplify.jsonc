@@ -1,5 +1,4 @@
 {
-  // Amplify build settings for this Vite client and Express compute bundle
   "name": "mobile-web",
   "deploy": {
     "install": "sudo yum install -y make gcc-c++ && npm ci",
