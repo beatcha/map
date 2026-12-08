@@ -25,13 +25,10 @@
     "dotenv": "^18.0.10",
     "express": "^5.3.0",
     "leaflet": "^1.9.4",
-    "node-fetch": "^3.3.2",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-leaflet": "^5.0.0-rc.2",
-    "react-leaflet-custom-control": "^1.5.0",
-    "react-router-dom": "^7.18.7",
-    "styled-components": "^6.7.0"
+    "react-leaflet-custom-control": "^1.5.0"
   },
   "allowScripts": {
     "fsevents@2.3.3": true
